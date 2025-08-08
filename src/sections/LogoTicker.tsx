@@ -21,7 +21,7 @@ const images = [
 export const LogoTicker = () => {
   return (
     <section className="bg-black text-white py-[72px] md:py-24">
-      <div className="container">
+      {/* <div className="container">
         <h2 className="text-xl text-center text-white/70">Trusted by the world&apos;s most innovative teams</h2>
         <div className="flex overflow-hidden mt-9 [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
           <motion.div
@@ -39,7 +39,7 @@ export const LogoTicker = () => {
             ))}
           </motion.div>
         </div>
-      </div>
+      </div> */}
     </section>
   );
 };

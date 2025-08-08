@@ -1,28 +1,34 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export', // Export static pentru Next.js 14+
+
+  images: {
+    unoptimized: true, // Dezactivează optimizarea imaginilor la export static
+  },
+
   webpack(config) {
-    // Grab the existing rule that handles SVG imports
+    // Găsește regula existentă pentru SVG-uri
     const fileLoaderRule = config.module.rules.find((rule) =>
-      rule.test?.test?.(".svg")
+      rule.test?.test?.('.svg')
     );
 
     config.module.rules.push(
-      // Reapply the existing rule, but only for svg imports ending in ?url
+      // Regula pentru importuri SVG cu ?url
       {
         ...fileLoaderRule,
         test: /\.svg$/i,
         resourceQuery: /url/, // *.svg?url
       },
-      // Convert all other *.svg imports to React components
+      // Regula pentru convertirea SVG-urilor în componente React
       {
         test: /\.svg$/i,
         issuer: fileLoaderRule.issuer,
-        resourceQuery: { not: [...fileLoaderRule.resourceQuery.not, /url/] }, // exclude if *.svg?url
-        use: ["@svgr/webpack"],
+        resourceQuery: { not: [...fileLoaderRule.resourceQuery.not, /url/] },
+        use: ['@svgr/webpack'],
       }
     );
 
-    // Modify the file loader rule to ignore *.svg, since we have it handled now.
+    // Exclude SVG-urile din regula originală pentru fișiere
     fileLoaderRule.exclude = /\.svg$/i;
 
     return config;

@@ -12,9 +12,9 @@ export default function Home() {
   return (
     <>
       <Banner />
-      <Navbar />
+      {/* <Navbar /> */}
       <Hero />
-      <LogoTicker />
+      {/* <LogoTicker /> */}
       <Features />
       <ProductShowcase />
       <FAQs />

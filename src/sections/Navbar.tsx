@@ -6,7 +6,7 @@ import logoImage from "@/assets/images/logosaas.png";
 export const Navbar = () => {
   return (
     <section className="py-4 bg-black">
-      <div className="px-4">
+      {/* <div className="px-4">
         <div className="flex justify-between items-center">
           <div className="relative">
             <div className="absolute w-full top-2 bottom-0 bg-[linear-gradient(to_right,rgb(252,214,255),rgb(41,216,255),rgb(255,253,128),rgb(248,154,191),rgb(252,214,255))] blur-md">
@@ -23,9 +23,9 @@ export const Navbar = () => {
             <a href="#" className="hover:text-white transition duration-300">Help</a>
             <a href="#" className="hover:text-white transition duration-300">Customers</a>
             <button className="bg-white py-2 px-4 rounded-lg text-black">Get for free</button>
-          </nav>
+          </nav> 
         </div>
-      </div>
+      </div> */}
     </section>
   );
 };
